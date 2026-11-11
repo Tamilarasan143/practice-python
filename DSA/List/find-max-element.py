@@ -193,9 +193,14 @@ def build_prefix_sum(numbers: list[int]) -> list[int]:
 
     return prefix
 def range_sum(prefix: list[int], left: int, right: int) -> int:
-    print(prefix[right])
-    print(prefix[left])
     return prefix[right + 1] - prefix[left]
+def range_two_sum(numbers: list[int], left: int, right: int) -> int:
+    output = 0
+    for number in range(len(numbers)):
+          if number >= left and number <= right:
+            output += numbers[number]
+
+    return output
 #def range_sum(prefix: list[int], left: int, right: int) -> int:
 if __name__ == "__main__":
  print("Max Element",find_max_element(numbers))
@@ -215,3 +220,4 @@ if __name__ == "__main__":
  print("longest_two_distinct",longest_two_distinct([1,2,1,2,3]))
  print("build_prefix_sum",build_prefix_sum([2, 4, 1, 5, 3]))
  print("range sum",range_sum([0, 2, 6, 7, 12, 15],1,4))
+ print("range_two_sum",range_two_sum([2, 4, 1, 5, 3], 1, 3))
